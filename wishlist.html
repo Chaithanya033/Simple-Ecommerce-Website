@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="product-grid">
+        {% for item in wishlist_items %}
+        <div class="product-card wishlist-item">
+            <div class="product-info">
+                <h3>{{ item.product.name }}</h3>
+                <p class="price">${{ item.product.price }}</p>
+                <p class="description">{{ item.product.description }}</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-cart add-to-cart-btn" data-product-id="{{ item.product.id }}">Add to Cart</button>
+                <button class="btn-remove remove-from-wishlist-btn" data-wishlist-id="{{ item.id }}">Remove</button>
+            </div>
+        </div>
+        {% empty %}
+        <p class="no-products">Your wishlist is empty.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
